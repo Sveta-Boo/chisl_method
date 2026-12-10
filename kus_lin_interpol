@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Enter number of points ";
+    cin >> n;
+
+    double x[100], y[100];
+
+    cout << "Enter x and y:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> x[i] >> y[i];
+    }
+
+    double X;
+    cout << "Enter X: ";
+    cin >> X;
+
+    for (int i = 0; i < n - 1; i++) {
+
+        if (X >= x[i] && X <= x[i + 1]) {
+
+            double Y = y[i] + (y[i + i] - y[i]) * (X - x[i]) / (x[i + 1] - x[i]);
+
+            cout << "Y = " << Y << endl;
+
+            return 0;
+        }
+    }
+
+    cout << "X is outside the range." << endl;
+
+    return 0;
+}
