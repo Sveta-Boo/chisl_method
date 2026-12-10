@@ -1,0 +1,24 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+
+int main()
+{
+    double x, h = 0.0001;
+    double y;
+
+    cout << "Enter x: ";
+    cin >> x;
+
+    if (x <= 0) {
+        cout << "Error, x need to be more then 0";
+        return 0;
+    }
+
+    y = (log(x + h) - log(x)) / h;
+
+    cout << "Proizvodnay = " << y << endl;
+
+    return 0;
+}
