@@ -1,0 +1,26 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+int main()
+{
+    double x = 1.0;
+
+    //Машинный ноль
+    while (x / 2.0 > 0.0) {
+        x = x / 2.0;
+    }
+
+    cout << "M N = " << x << endl;
+
+    //Машинный эпсилон
+    int q = 2;
+    int t = 53;
+
+    double eps = 0.5 * pow(q, -t + 1);
+
+    cout << "M E = " << eps << endl;
+
+    return 0;
+}
