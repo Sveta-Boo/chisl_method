@@ -1,0 +1,50 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    double x[4] = { 1, 1.5, 2, 2.5 };
+
+    //func y = 1/x
+    double y1[4];
+
+    //func y = x^3
+    double y2[4];
+
+    //вычисляем значения функций
+    for (int i = 0; i < 4; i++) {
+        y1[i] = 1 / x[i];
+        y2[i] = x[i] * x[i] * x[i];
+    }
+
+    //step
+    double h = 0.5;
+
+    //enter x
+    double X;
+    cout << "Enter X: ";
+    cin >> X;
+
+    //q for second form Nutona
+    double q = (X - x[3]) / h;
+
+    //вторая разность для y = 1/x
+    double d2y1 = y1[3] - 2 * y1[2] + y1[1];
+
+    //вторая разность для y = x^3
+    double d2y2 = y2[3] - 2 * y2[2] + y2[1];
+
+    //первая разность в последних точках
+    double dy1 = y1[3] - y1[2];
+    double dy2 = y2[3] - y2[2];
+
+    //second interp form nutona
+    double P1 = y1[3] + q * dy1 + (q * (q + 1) / 2) * d2y1;
+
+    double P2 = y2[3] + q * dy2 + (q * (q + 1) / 2) * d2y2;
+
+    cout << "For y = 1/x: " << P1 << endl;
+    cout << "For y = x^3: " << P2 << endl;
+
+    return 0;
+}
