@@ -1,0 +1,63 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main()
+{
+    double a, b, h, x, s1, s2;
+    int n = 10;
+
+    // first integral
+    s1 = 0;
+    h = 2.0 / n;
+
+    for (int i = 0; i < n; i++) {
+        x = (i + 0.5) * h;
+        s1 += (2 * x + 1);
+    }
+
+    s1 *= h;
+
+    //second integral
+    s2 = 0;
+    h = 3.14159 / n;
+
+    for (int i = 0; i < n; i++) {
+        x = (i + 0.5) * h;
+        s2 += sin(x);
+    }
+    s2 *= h;
+    cout << "First integral: " << s1 << endl;
+    cout << "Tochoe znachenie: 4" << endl;
+    cout << "Pogreshnost: " << abs(4 - s1) << endl;
+
+    cout << endl;
+
+    cout << "Second integral: " << s2 << endl;
+    cout << "Tochoe znachenie: 2" << endl;
+    cout << "Pogreshnost: " << abs(2 - s2) << endl;
+
+    //Rule Runge
+    double r1 = 0, r2 = 0;
+    h = 2.0 / 20;
+
+    for (int i = 0; i < 20; i++) {
+        x = (i + 0.5) * h;
+        r1 += 2 * x + 1;
+    }
+    r1 *= h;
+
+    h = 3.14159 / 20;
+
+    for (int i = 0; i < 20; i++) {
+        x = (i + 0.5) * h;
+        r2 += sin(x);
+    }
+    r2 *= h;
+
+    cout << endl;
+    cout << "Pogreshnost Runge first: " << abs(r1 - s1) / 3 << endl;
+    cout << "Pogreshnost Runge second: " << abs(r2 - s2) / 3 << endl;
+
+    return 0;
+}
